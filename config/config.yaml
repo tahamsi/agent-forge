@@ -1,0 +1,46 @@
+app:
+  env: "dev"
+  data_dir: "./data"
+  use_systemd: true
+  allowlist_commands:
+    - "python"
+    - "bash"
+    - "sh"
+    - "pytest"
+
+ollama:
+  base_url: "http://127.0.0.1:11434"
+  model: "mistral"
+
+opa:
+  base_url: "http://127.0.0.1:8181"
+  policy_path: "/v1/data/agentforge/allow"
+
+qdrant:
+  url: "http://127.0.0.1:6333"
+  collection: "agent_docs"
+
+temporal:
+  host: "127.0.0.1"
+  port: 7233
+  namespace: "default"
+  task_queue: "agent_forge"
+
+telemetry:
+  service_namespace: "agent-forge"
+  otlp_endpoint: "http://127.0.0.1:6006/v1/traces"
+  use_phoenix: true
+
+security:
+  jwt_secret: "0IZ80gHadpzifR4fLSqo7GtNzBC6WcygG9OoCbP5H3ZRN-xRFrU6_BjPCnjnJIY3"
+  jwt_issuer: "agent-forge"
+  jwt_audience: "agent-forge-agents"
+  caps:
+    max_spawn_depth: 2
+    max_agents_per_root: 10
+    max_tokens: 100000
+    max_seconds: 3600
+    max_usd: 50.0
+  eval_threshold: 0.7
+  blacklisted_templates:
+    - "dangerous-template"

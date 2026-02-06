@@ -1,0 +1,39 @@
+[project]
+name = "agent-forge"
+version = "0.1.0"
+description = "Agentic AI platform prototype (single server, no containers)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "pydantic>=2.6",
+  "pydantic-settings>=2.2",
+  "httpx>=0.27",
+  "temporalio>=1.6",
+  "langgraph>=0.2",
+  "opentelemetry-sdk>=1.23",
+  "opentelemetry-exporter-otlp>=1.23",
+  "opentelemetry-instrumentation-fastapi>=0.44b0",
+  "opentelemetry-instrumentation-httpx>=0.44b0",
+  "opentelemetry-instrumentation-logging>=0.44b0",
+  "opentelemetry-instrumentation-asgi>=0.44b0",
+  "qdrant-client>=1.8",
+  "sentence-transformers>=2.3",
+  "PyJWT>=2.8",
+  "PyYAML>=6.0",
+]
+
+[project.scripts]
+agent-forge-worker = "libs.temporal.worker:main"
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+
+[tool.pyright]
+reportMissingTypeStubs = false

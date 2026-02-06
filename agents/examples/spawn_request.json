@@ -1,0 +1,20 @@
+{
+  "request_id": "22222222-2222-2222-2222-222222222222",
+  "parent_task_id": "root-task",
+  "requested_by": "user",
+  "purpose": "Create a doc RAG agent",
+  "justification": "Need doc search",
+  "template_id": "doc-rag-agent",
+  "tools_needed": ["rag", "http"],
+  "constraints": ["no_external_network"],
+  "budget": {
+    "max_tokens": 1000,
+    "max_seconds": 60,
+    "max_usd": 1.0,
+    "max_children": 1,
+    "max_depth": 1
+  },
+  "success_criteria": ["answers questions"],
+  "eval_plan": "dry-run Q&A",
+  "ttl_seconds": 3600
+}

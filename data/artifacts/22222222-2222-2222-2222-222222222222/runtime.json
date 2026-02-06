@@ -1,0 +1,7 @@
+{
+  "agent_instance_id": "22222222-2222-2222-2222-222222222222",
+  "template_id": "doc-rag-agent",
+  "entrypoint": "python -m agents.examples.doc_rag_agent",
+  "env": "local",
+  "port": 9010
+}

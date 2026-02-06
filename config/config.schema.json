@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentForgeConfig",
+  "type": "object",
+  "properties": {
+    "app": {
+      "type": "object",
+      "properties": {
+        "env": {"type": "string"},
+        "data_dir": {"type": "string"},
+        "use_systemd": {"type": "boolean"},
+        "allowlist_commands": {"type": "array", "items": {"type": "string"}}
+      },
+      "required": ["env", "data_dir", "use_systemd", "allowlist_commands"]
+    },
+    "ollama": {
+      "type": "object",
+      "properties": {
+        "base_url": {"type": "string"},
+        "model": {"type": "string"}
+      },
+      "required": ["base_url", "model"]
+    },
+    "opa": {
+      "type": "object",
+      "properties": {
+        "base_url": {"type": "string"},
+        "policy_path": {"type": "string"}
+      },
+      "required": ["base_url", "policy_path"]
+    },
+    "qdrant": {
+      "type": "object",
+      "properties": {
+        "url": {"type": "string"},
+        "collection": {"type": "string"}
+      },
+      "required": ["url", "collection"]
+    },
+    "temporal": {
+      "type": "object",
+      "properties": {
+        "host": {"type": "string"},
+        "port": {"type": "integer"},
+        "namespace": {"type": "string"},
+        "task_queue": {"type": "string"}
+      },
+      "required": ["host", "port", "namespace", "task_queue"]
+    },
+    "telemetry": {
+      "type": "object",
+      "properties": {
+        "service_namespace": {"type": "string"},
+        "otlp_endpoint": {"type": "string"},
+        "use_phoenix": {"type": "boolean"}
+      },
+      "required": ["service_namespace", "otlp_endpoint", "use_phoenix"]
+    },
+    "security": {
+      "type": "object",
+      "properties": {
+        "jwt_secret": {"type": "string"},
+        "jwt_issuer": {"type": "string"},
+        "jwt_audience": {"type": "string"},
+        "caps": {
+          "type": "object",
+          "properties": {
+            "max_spawn_depth": {"type": "integer"},
+            "max_agents_per_root": {"type": "integer"},
+            "max_tokens": {"type": "integer"},
+            "max_seconds": {"type": "integer"},
+            "max_usd": {"type": "number"}
+          },
+          "required": ["max_spawn_depth", "max_agents_per_root", "max_tokens", "max_seconds", "max_usd"]
+        },
+        "eval_threshold": {"type": "number"},
+        "blacklisted_templates": {"type": "array", "items": {"type": "string"}}
+      },
+      "required": ["jwt_secret", "jwt_issuer", "jwt_audience", "caps", "eval_threshold", "blacklisted_templates"]
+    }
+  },
+  "required": ["app", "ollama", "opa", "qdrant", "temporal", "telemetry", "security"]
+}

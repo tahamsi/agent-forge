@@ -1,0 +1,6 @@
+id: "ops-triage-agent"
+name: "Ops Triage Agent"
+version: "0.1"
+entrypoint: "python -m agents.examples.ops_triage_agent"
+defaults:
+  port: 9011

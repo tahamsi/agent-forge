@@ -1,0 +1,7 @@
+storage:
+  path: ./data/qdrant
+service:
+  host: 127.0.0.1
+  http_port: 6333
+  enable_static_content: false
+telemetry_disabled: true

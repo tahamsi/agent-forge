@@ -1,0 +1,10 @@
+{
+  "agent_instance_id": "b2103438-7d2e-4d1a-88d0-7b6308d46bad",
+  "environment": "local",
+  "eval_score": 0.8,
+  "request_id": "redeploy-ops-triage",
+  "required_eval_score": 0.6,
+  "rollback_plan": "stop service",
+  "rollout": "restart",
+  "template_id": "ops_triage_agent"
+}

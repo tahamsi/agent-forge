@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent Forge UI</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+      :root {
+        --bg: #0f1419;
+        --card: #141a21;
+        --muted: #8aa0b8;
+        --text: #e9f0f8;
+        --accent: #3bd4a0;
+        --accent-2: #3b9ad4;
+        --warn: #ffb703;
+        --danger: #ff5d5d;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+        color: var(--text);
+        background: radial-gradient(900px 400px at 10% -10%, rgba(59,212,160,0.2), transparent),
+                    radial-gradient(800px 400px at 90% -10%, rgba(59,154,212,0.25), transparent),
+                    var(--bg);
+      }
+      header {
+        padding: 24px 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      h1 { margin: 0; font-size: 24px; letter-spacing: 0.5px; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 18px;
+        padding: 0 32px 32px 32px;
+      }
+      .card {
+        background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+      }
+      .card h2 { margin: 0 0 12px 0; font-size: 18px; }
+      label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 6px; }
+      input, textarea {
+        width: 100%;
+        background: #0d1116;
+        color: var(--text);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 10px;
+        padding: 10px;
+        font-family: inherit;
+        font-size: 13px;
+        outline: none;
+      }
+      textarea { min-height: 84px; resize: vertical; }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      button {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: #041015;
+        border: none;
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid rgba(255,255,255,0.2);
+      }
+      pre {
+        background: #0a0f14;
+        border-radius: 10px;
+        padding: 10px;
+        overflow: auto;
+        font-size: 12px;
+        max-height: 220px;
+      }
+      .pill { font-size: 12px; color: var(--muted); }
+      .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .footer { padding: 0 32px 24px; color: var(--muted); font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Agent Forge UI</h1>
+        <div class="pill">Single-server agent platform</div>
+      </div>
+      <div class="row" style="min-width: 320px;">
+        <div>
+          <label>Gateway URL</label>
+          <input id="gatewayUrl" value="http://127.0.0.1:8000" />
+        </div>
+        <div>
+          <label>Deploy Controller URL</label>
+          <input id="deployUrl" value="http://127.0.0.1:8002" />
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Submit Objective</h2>
+        <label>Objective</label>
+        <textarea id="objective">Build an ops triage agent</textarea>
+        <label>Request ID (uuid)</label>
+        <input id="objectiveId" value="11111111-1111-1111-1111-111111111111" />
+        <div class="actions" style="margin-top:10px;">
+          <button onclick="submitObjective()">Submit</button>
+        </div>
+        <pre id="objectiveOut">-</pre>
+      </div>
+
+      <div class="card">
+        <h2>Spawn Agent</h2>
+        <label>Spawn Request JSON</label>
+        <textarea id="spawnJson">{
+  "request_id": "22222222-2222-2222-2222-222222222222",
+  "parent_task_id": "root-task",
+  "requested_by": "user",
+  "purpose": "Create a doc RAG agent",
+  "justification": "Need doc search",
+  "template_id": "doc-rag-agent",
+  "tools_needed": ["rag", "http"],
+  "constraints": ["no_external_network"],
+  "budget": {
+    "max_tokens": 1000,
+    "max_seconds": 60,
+    "max_usd": 1.0,
+    "max_children": 1,
+    "max_depth": 1
+  },
+  "success_criteria": ["answers questions"],
+  "eval_plan": "dry-run Q&A",
+  "ttl_seconds": 3600
+}</textarea>
+        <div class="actions" style="margin-top:10px;">
+          <button onclick="spawnAgent()">Spawn</button>
+        </div>
+        <pre id="spawnOut">-</pre>
+      </div>
+
+      <div class="card">
+        <h2>Deploy Agent</h2>
+        <label>Deploy Request JSON</label>
+        <textarea id="deployJson">{
+  "request_id": "33333333-3333-3333-3333-333333333333",
+  "agent_instance_id": "22222222-2222-2222-2222-222222222222",
+  "environment": "local",
+  "rollout": "direct",
+  "required_eval_score": 0.7,
+  "rollback_plan": "stop service"
+}</textarea>
+        <div class="actions" style="margin-top:10px;">
+          <button onclick="deployAgent()">Deploy</button>
+        </div>
+        <pre id="deployOut">-</pre>
+      </div>
+
+      <div class="card">
+        <h2>Workflow Status</h2>
+        <label>Workflow ID</label>
+        <input id="workflowId" placeholder="spawn-... or deploy-..." />
+        <div class="actions" style="margin-top:10px;">
+          <button class="secondary" onclick="checkWorkflow()">Check</button>
+        </div>
+        <pre id="workflowOut">-</pre>
+      </div>
+
+      <div class="card">
+        <h2>Registry</h2>
+        <div class="actions">
+          <button class="secondary" onclick="refreshRegistry()">Refresh</button>
+        </div>
+        <pre id="registryOut">-</pre>
+      </div>
+
+      <div class="card">
+        <h2>Stop Agent</h2>
+        <label>Agent Instance ID</label>
+        <input id="stopId" value="22222222-2222-2222-2222-222222222222" />
+        <div class="actions" style="margin-top:10px;">
+          <button class="secondary" onclick="stopAgent()">Stop</button>
+        </div>
+        <pre id="stopOut">-</pre>
+      </div>
+    </div>
+
+    <div class="footer">Tip: keep Terminal 1 running <code>python -m tools.run_all</code>.</div>
+
+    <script>
+      const gatewayUrl = () => document.getElementById("gatewayUrl").value.trim();
+      const deployUrl = () => document.getElementById("deployUrl").value.trim();
+
+      async function postJson(url, payload) {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify(payload),
+        });
+        const text = await res.text();
+        return {status: res.status, text};
+      }
+
+      async function submitObjective() {
+        const payload = {
+          objective: document.getElementById("objective").value,
+          request_id: document.getElementById("objectiveId").value,
+        };
+        const out = await postJson(`${gatewayUrl()}/objective`, payload);
+        document.getElementById("objectiveOut").textContent = JSON.stringify(out, null, 2);
+      }
+
+      async function spawnAgent() {
+        try {
+          const payload = JSON.parse(document.getElementById("spawnJson").value);
+          const out = await postJson(`${deployUrl()}/spawn`, payload);
+          document.getElementById("spawnOut").textContent = JSON.stringify(out, null, 2);
+          try {
+            const body = JSON.parse(out.text);
+            if (body.workflow_id) document.getElementById("workflowId").value = body.workflow_id;
+          } catch {}
+        } catch (e) {
+          document.getElementById("spawnOut").textContent = `JSON parse error: ${e}`;
+        }
+      }
+
+      async function deployAgent() {
+        try {
+          const payload = JSON.parse(document.getElementById("deployJson").value);
+          const out = await postJson(`${deployUrl()}/deploy`, payload);
+          document.getElementById("deployOut").textContent = JSON.stringify(out, null, 2);
+          try {
+            const body = JSON.parse(out.text);
+            if (body.workflow_id) document.getElementById("workflowId").value = body.workflow_id;
+          } catch {}
+        } catch (e) {
+          document.getElementById("deployOut").textContent = `JSON parse error: ${e}`;
+        }
+      }
+
+      async function checkWorkflow() {
+        const id = document.getElementById("workflowId").value.trim();
+        if (!id) return;
+        const res = await fetch(`${deployUrl()}/workflow_status/${id}`);
+        const text = await res.text();
+        document.getElementById("workflowOut").textContent = text;
+      }
+
+      async function refreshRegistry() {
+        const res = await fetch(`${deployUrl()}/registry`);
+        const text = await res.text();
+        document.getElementById("registryOut").textContent = text;
+      }
+
+      async function stopAgent() {
+        const id = document.getElementById("stopId").value.trim();
+        if (!id) return;
+        const out = await postJson(`${deployUrl()}/agent/stop/${id}`, {});
+        document.getElementById("stopOut").textContent = JSON.stringify(out, null, 2);
+      }
+    </script>
+  </body>
+</html>

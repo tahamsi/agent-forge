@@ -1,0 +1,8 @@
+id: "doc-rag-agent"
+name: "Doc RAG Agent"
+version: "0.1"
+entrypoint: "python -m agents.examples.doc_rag_agent"
+parameters:
+  collection: "agent_docs"
+defaults:
+  port: 9010
