@@ -1,6 +1,6 @@
 # Agent Forge (single-server prototype)
 
-Agent Forge is a **single-server agentic AI platform** where agents can **request creation and deployment of other agents**, but only through strict policy gates. It’s designed to be minimal yet production‑minded: **no Kubernetes, no Docker**, and a clear separation between **orchestration**, **policy**, **durable workflows**, **deployment**, and **runtime isolation**.
+Agent Forge is a **single-server agentic AI platform** where agents can **request creation and deployment of other agents**, but only through strict policy gates. It’s designed to be minimal yet production‑minded: a clear separation between **orchestration**, **policy**, **durable workflows**, **deployment**, and **runtime isolation**.
 
 This repository gives you a working prototype with:
 - **LLM backend**: Ollama only
@@ -143,7 +143,7 @@ Gateway (FastAPI) ----> Orchestrator (LangGraph) ----> Deploy Controller (FastAP
 
 ---
 
-## Setup (no Docker)
+## Setup
 
 ### 1) Create config
 ```
@@ -205,7 +205,7 @@ This starts:
 
 ---
 
-## How the platform works (in detail)
+## How the platform works
 
 ### Spawn workflow
 1. Gateway or agent submits **SpawnRequest** to Deploy Controller.
@@ -222,7 +222,7 @@ This starts:
 
 ---
 
-## Scenarios (step-by-step)
+## Scenarios
 
 ### Scenario 1 — User submits objective
 ```
